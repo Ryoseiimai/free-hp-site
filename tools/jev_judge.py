@@ -31,7 +31,7 @@ from urllib.request import Request, urlopen
 
 ENV_PATH = Path.home() / ".freehp-jev" / ".env"
 DEFAULT_ENDPOINT = "https://api.typesafe.ai/v1/systemone"
-DEFAULT_MODEL = "typesafe/jev-1.14"  # しきい値を固定するためバージョン固定
+DEFAULT_MODEL = "jev-1.14.0"  # しきい値を固定するためバージョン固定
 DEFAULT_THRESHOLD = 0.8
 
 # 判定質問。1問に1つのことだけ聞く（Jev は質問を字義どおり読む）。
@@ -114,12 +114,12 @@ def load_api_key() -> str | None:
 
 
 def build_request(text: str, model: str) -> dict:
-    questions = []
+    questions = {}
     for q in QUESTIONS:
-        item = {"id": q["id"], "type": q["kind"], "question": q["question"]}
+        item = {"type": q["kind"], "question": q["question"]}
         if q["kind"] == "score":
             item["levels"] = q["levels"]
-        questions.append(item)
+        questions[q["id"]] = item
     return {"model": model, "state": text[:30000], "questions": questions}
 
 
